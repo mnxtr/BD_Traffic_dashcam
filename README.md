@@ -43,11 +43,11 @@ The traffic symbol prediction model uses a deep Convolutional Neural Network wit
 
 ### Core Dependencies:
 ```
-tensorflow>=2.12.0
+tensorflow>=2.12.1
 keras>=2.12.0
 numpy>=1.23.0
-opencv-python>=4.8.0
-pillow>=10.0.0
+opencv-python>=4.8.1.78
+pillow>=10.3.0
 matplotlib>=3.7.0
 scikit-learn>=1.3.0
 pandas>=2.0.0

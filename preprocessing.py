@@ -38,9 +38,9 @@ class ImagePreprocessor:
         if isinstance(image, Image.Image):
             image = np.array(image)
         
-        # Resize image
+        # Resize image (cv2.resize expects (width, height))
         if image.shape[:2] != self.target_size:
-            image = cv2.resize(image, self.target_size)
+            image = cv2.resize(image, (self.target_size[1], self.target_size[0]))
         
         # Convert grayscale to RGB if needed
         if len(image.shape) == 2:

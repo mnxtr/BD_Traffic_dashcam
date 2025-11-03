@@ -13,16 +13,17 @@ class ImagePreprocessor:
     Handles image preprocessing for traffic symbol detection and classification
     """
     
-    def __init__(self, target_size=None, normalize=True):
+    def __init__(self, target_size=None, normalize=None):
         """
         Initialize the preprocessor
         
         Args:
             target_size: Tuple of (height, width) for resizing
-            normalize: Whether to normalize pixel values to [0, 1]
+            normalize: Whether to normalize pixel values to [0, 1]. 
+                      If None, uses value from config.
         """
         self.target_size = target_size or PREPROCESSING_CONFIG['image_size']
-        self.normalize = normalize if normalize is not None else PREPROCESSING_CONFIG['normalization']
+        self.normalize = PREPROCESSING_CONFIG['normalization'] if normalize is None else normalize
     
     def preprocess_image(self, image):
         """

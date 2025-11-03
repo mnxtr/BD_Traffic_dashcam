@@ -153,12 +153,16 @@ class ModelTrainer:
         metrics = {
             'loss': results[0],
             'accuracy': results[1],
-            'top_k_accuracy': results[2]
         }
+        
+        # Add top_k_accuracy if available
+        if len(results) > 2:
+            metrics['top_k_accuracy'] = results[2]
         
         print(f"\nTest Loss: {metrics['loss']:.4f}")
         print(f"Test Accuracy: {metrics['accuracy']:.4f}")
-        print(f"Top-3 Accuracy: {metrics['top_k_accuracy']:.4f}")
+        if 'top_k_accuracy' in metrics:
+            print(f"Top-3 Accuracy: {metrics['top_k_accuracy']:.4f}")
         
         return metrics
 
